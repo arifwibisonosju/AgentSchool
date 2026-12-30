@@ -383,7 +383,7 @@ async def main():
     print(f"日志开始记录，初始目录：{base_log_dir}/{course_id}")
 
     # 初始化学生和教师
-    students = initialize_students_from_config("config/student", broadcast_system, student_recorder)
+    students = initialize_students_from_config("config/student_test", broadcast_system, student_recorder)
     teacher = await Teacher.initialize_teacher_async(broadcast_system, "config/teacher.json", list(students.values()))
 
     # 订阅广播系统

@@ -676,7 +676,12 @@ class Teacher:
         with open(self.subsections_file, 'w', encoding='utf-8') as subsections_file:
             subsections_file.write(response)
         with open(self.subsections_file, 'r', encoding='utf-8') as subsections_file:
-            t = json.load(subsections_file)["subsections"]
+            data = json.load(subsections_file)
+
+        if isinstance(data, list):
+            t = data
+        else:
+            t = data["subsections"]
         for item in t:
             self.subsections.append(item['content'])
             self.importance.append(item['score'])
